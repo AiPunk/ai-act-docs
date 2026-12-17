@@ -1,0 +1,17 @@
+# Fictitious example: checks whether a loan application file is complete.
+system:
+  name: Loan File Completeness Check
+  version: 0.9.0
+  provider: Example Bank AG (fictitious)
+  role: provider
+  intended_purpose: >
+    Checks whether all required documents of a loan application are present
+    and readable before a credit officer starts the assessment. It does not
+    evaluate the applicant.
+  users: Back office
+  affected_persons: Loan applicants (indirectly)
+
+classification:
+  annex_iii: [5b]
+  profiling: false
+  derogation: [a, d]

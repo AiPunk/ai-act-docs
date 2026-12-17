@@ -1,0 +1,25 @@
+# Model card: {{ system.name }} {{ system.version | default('') }}
+
+**Intended purpose:** {{ (system.intended_purpose | default('TODO')) | trim }}
+
+- **Intended users:** {{ system.users | default('TODO') }}
+- **Affected persons:** {{ system.affected_persons | default('TODO') }}
+- **Risk pre-classification (EU AI Act):** {{ result.level }}
+
+{% for label, value in card %}
+## {{ label }}
+
+{{ value if value else '> **TODO**' }}
+
+{% endfor %}
+## Metrics
+
+{% if metrics %}
+| Metric | Value | Dataset / group |
+|---|---|---|
+{% for m in metrics %}
+| {{ m.name }} | {{ m.value }} | {{ m.dataset | default('') }} |
+{% endfor %}
+{% else %}
+> **TODO**: add evaluation metrics, ideally per relevant group of persons.
+{% endif %}

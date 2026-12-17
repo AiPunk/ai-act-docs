@@ -1,0 +1,13 @@
+# Fictitious example: a bank uses a vendor's credit score for consumer loans.
+system:
+  name: Consumer Loan Score (vendor product)
+  version: "2026.3"
+  provider: Vendor GmbH (fictitious)
+  role: deployer
+  intended_purpose: Creditworthiness assessment for consumer loans up to 50,000 EUR.
+  users: Credit officers
+  affected_persons: Private loan applicants
+
+classification:
+  annex_iii: [5b]
+  profiling: true

@@ -1,0 +1,77 @@
+# Reference data for Regulation (EU) 2024/1689 (AI Act), as amended by the
+# AI Omnibus (published in the Official Journal on 24 July 2026).
+# Short labels only: always check the official text before relying on them.
+source: "Regulation (EU) 2024/1689, consolidated with the AI Omnibus (OJ, 24.07.2026)"
+
+dates:
+  prohibitions: "2025-02-02"
+  gpai: "2025-08-02"
+  transparency_art50: "2026-08-02"
+  high_risk_annex_iii: "2027-12-02"
+  high_risk_annex_i: "2028-08-02"
+
+prohibited:   # Article 5(1)
+  "5a": "Subliminal, manipulative or deceptive techniques that materially distort behaviour and cause significant harm"
+  "5b": "Exploiting vulnerabilities due to age, disability or social or economic situation"
+  "5c": "Social scoring leading to detrimental or unfavourable treatment"
+  "5d": "Predicting criminal offences based solely on profiling or personality traits"
+  "5e": "Untargeted scraping of facial images to build facial recognition databases"
+  "5f": "Emotion recognition in the workplace or in education (except medical or safety reasons)"
+  "5g": "Biometric categorisation to infer sensitive attributes such as race, political opinions or sexual orientation"
+  "5h": "Real-time remote biometric identification in public spaces for law enforcement (narrow exceptions)"
+  "5i": "Generating non-consensual intimate imagery or child sexual abuse material (added by the AI Omnibus)"
+
+annex_iii:    # high-risk areas
+  "1a": "Biometrics: remote biometric identification"
+  "1b": "Biometrics: categorisation by sensitive or protected attributes"
+  "1c": "Biometrics: emotion recognition"
+  "2":  "Critical infrastructure: safety component in digital infrastructure, road traffic, water, gas, heating or electricity"
+  "3a": "Education: access or admission"
+  "3b": "Education: evaluating learning outcomes"
+  "3c": "Education: assessing the appropriate level of education"
+  "3d": "Education: monitoring prohibited behaviour during tests"
+  "4a": "Employment: recruitment and selection"
+  "4b": "Employment: decisions on working conditions, promotion, termination, task allocation or performance monitoring"
+  "5a": "Essential services: eligibility for public assistance benefits and services, including healthcare"
+  "5b": "Essential services: creditworthiness or credit score of natural persons (not fraud detection)"
+  "5c": "Essential services: risk assessment and pricing for natural persons in life and health insurance"
+  "5d": "Essential services: emergency calls, dispatch and emergency patient triage"
+  "6":  "Law enforcement (several use cases, see Annex III point 6)"
+  "7":  "Migration, asylum and border control (several use cases, see Annex III point 7)"
+  "8a": "Administration of justice: assisting judicial authorities in researching and applying the law"
+  "8b": "Democratic processes: influencing elections, referenda or voting behaviour"
+
+derogation:   # Article 6(3): not high-risk if no significant risk and one of these applies
+  "a": "Performs a narrow procedural task"
+  "b": "Improves the result of a previously completed human activity"
+  "c": "Detects decision-making patterns or deviations without replacing or influencing the human assessment without proper review"
+  "d": "Performs a preparatory task to an assessment relevant for the Annex III use case"
+
+transparency: # Article 50
+  interacts_with_persons: "Art. 50(1): inform people that they are interacting with an AI system"
+  generates_synthetic_content: "Art. 50(2): mark synthetic audio, image, video or text in a machine-readable way"
+  emotion_or_biometric_categorisation: "Art. 50(3): inform the persons exposed to the system"
+  deep_fake: "Art. 50(4): disclose that content has been artificially generated or manipulated"
+  public_interest_text: "Art. 50(4): disclose AI-generated text published to inform the public"
+
+obligations:
+  high_risk_provider:
+    - "Art. 9: risk management system across the lifecycle"
+    - "Art. 10: data governance for training, validation and test data"
+    - "Art. 11 + Annex IV: technical documentation"
+    - "Art. 12: automatic logging of events"
+    - "Art. 13: transparency and instructions for use for deployers"
+    - "Art. 14: human oversight by design"
+    - "Art. 15: accuracy, robustness and cybersecurity"
+    - "Art. 17: quality management system"
+    - "Art. 43 + 47 + 48: conformity assessment, EU declaration of conformity, CE marking"
+    - "Art. 49: registration in the EU database"
+    - "Art. 72: post-market monitoring"
+    - "Art. 73: reporting of serious incidents"
+  high_risk_deployer:
+    - "Art. 26: use according to instructions, assign competent human oversight, monitor operation, keep logs"
+    - "Art. 26(7): inform workers' representatives before use at the workplace"
+    - "Art. 27: fundamental rights impact assessment (e.g. credit scoring and life/health insurance pricing)"
+    - "Art. 86: explain individual decisions on request"
+  all:
+    - "Art. 4: support AI literacy of staff (softened by the AI Omnibus)"

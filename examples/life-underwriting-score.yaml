@@ -1,0 +1,59 @@
+# Fictitious example: a life insurer builds its own underwriting risk score.
+system:
+  name: Underwriting Risk Score
+  version: 2.1.0
+  provider: Example Life AG (fictitious)
+  role: provider
+  intended_purpose: >
+    Supports underwriters in assessing the medical risk of applicants for term
+    life insurance. The score proposes a risk class; the underwriter decides.
+  users: Underwriters of the life insurance department
+  affected_persons: Applicants for term life insurance
+
+classification:
+  annex_iii: [5c]
+  profiling: true
+  derogation: [d]           # claimed as preparatory task, but profiling rules it out
+
+model:
+  type: Gradient-boosted trees (LightGBM) on structured application data
+  training_data: 180,000 historical applications 2015-2024 with underwriting decisions
+  evaluation_data: Hold-out of 2024 applications, split by age band and sex
+  metrics:
+    - {name: AUC, value: 0.84, dataset: "hold-out 2024"}
+    - {name: AUC, value: 0.81, dataset: "applicants aged 60+"}
+    - {name: Agreement with underwriter, value: "91 %", dataset: "pilot Q1 2025"}
+  limitations: Not validated for applicants under 18 or sums insured above 2 million EUR.
+  fairness: Sex is not used as a feature (EU unisex rule since 21.12.2012); score distributions per age band and sex reported quarterly.
+  owner: Head of Underwriting Analytics
+
+documentation:
+  general:
+    intended_purpose: >
+      Decision support for underwriters in term life insurance. The system does
+      not reject applications automatically.
+    interactions: Called by the underwriting workbench via REST API; reads from the policy admin system.
+    software_versions: Model 2.1.0, API 1.4; quarterly retraining, versioned in the model registry.
+    distribution_form: Internal service, deployed on the insurer's Kubernetes cluster.
+    hardware: 2 CPU nodes, no GPU required.
+    user_interface: Risk class, top five drivers and confidence shown next to the application.
+  development:
+    methods: Supervised learning on historical decisions; SHAP for explanations.
+    design_choices: >
+      Trees instead of a neural network for explainability. Optimised for
+      ranking quality (AUC); threshold chosen with underwriting management.
+    architecture: Feature pipeline in Spark, model served with FastAPI, monitoring in Prometheus.
+    data: >
+      Application data and medical questionnaire answers. Labels from final
+      underwriting decisions. Records with missing questionnaires removed (3 %).
+    human_oversight: >
+      Underwriter sees drivers and can override every proposal. Overrides are
+      logged and reviewed monthly.
+    validation_and_testing: Hold-out evaluation per age band and sex; signed test report per release.
+    cybersecurity: No internet access; inputs validated against schema; access via SSO roles.
+  monitoring:
+    capabilities_and_limitations: See model card; lower accuracy for applicants aged 60+.
+    input_data: Completed medical questionnaire version 2023 or later.
+  metrics_rationale: AUC measures ranking quality; agreement rate shows practical usefulness.
+  risk_management: Risk register maintained by the model risk team, reviewed before each release.
+  post_market_monitoring: Monthly drift report and override analysis.

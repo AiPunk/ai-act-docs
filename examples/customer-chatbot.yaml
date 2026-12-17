@@ -1,0 +1,13 @@
+# Fictitious example: service chatbot of an insurer, built on an LLM.
+system:
+  name: Service Assistant
+  version: 1.0.0
+  provider: Example Insurance AG (fictitious)
+  role: provider
+  intended_purpose: Answers general questions about products and contracts on the website.
+  users: Website visitors
+  affected_persons: Customers and prospects
+
+classification:
+  transparency: [interacts_with_persons, generates_synthetic_content]
+  gpai: true

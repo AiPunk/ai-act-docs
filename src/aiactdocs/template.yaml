@@ -1,0 +1,56 @@
+# ai-act-docs system description. Run `aiactdocs codes` for all valid codes.
+system:
+  name: ""
+  version: ""
+  provider: ""
+  role: provider            # provider | deployer
+  intended_purpose: ""
+  users: ""
+  affected_persons: ""
+
+classification:
+  prohibited_practices: []  # Art. 5 codes, e.g. [5c]
+  annex_i_product: false    # safety component of a regulated product (Annex I)
+  annex_iii: []             # e.g. [5b] credit scoring, [5c] life/health insurance pricing
+  profiling: false          # profiling of natural persons rules out the Art. 6(3) derogation
+  derogation: []            # Art. 6(3) conditions a-d, only if no significant risk
+  transparency: []          # Art. 50 triggers, e.g. [interacts_with_persons]
+  gpai: false               # built on a general-purpose AI model
+
+model:
+  type: ""
+  training_data: ""
+  evaluation_data: ""
+  metrics: []               # - {name: AUC, value: 0.81, dataset: "hold-out 2025"}
+  limitations: ""
+  fairness: ""
+  owner: ""
+
+documentation:
+  general:
+    intended_purpose: ""
+    interactions: ""
+    software_versions: ""
+    distribution_form: ""
+    hardware: ""
+    user_interface: ""
+    instructions_for_use: ""
+  development:
+    methods: ""
+    design_choices: ""
+    architecture: ""
+    data: ""
+    human_oversight: ""
+    predetermined_changes: ""
+    validation_and_testing: ""
+    cybersecurity: ""
+  monitoring:
+    capabilities_and_limitations: ""
+    foreseeable_risks: ""
+    input_data: ""
+  metrics_rationale: ""
+  risk_management: ""
+  lifecycle_changes: ""
+  standards: ""
+  declaration_of_conformity: ""
+  post_market_monitoring: ""

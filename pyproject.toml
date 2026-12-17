@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-act-docs"
+version = "0.1.0"
+description = "Pre-classify AI systems under the EU AI Act and draft Annex IV technical documentation and model cards from YAML."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Johannes Forster" }]
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6", "jinja2>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+aiactdocs = "aiactdocs.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aiactdocs = ["catalog.yaml", "template.yaml", "templates/*.j2"]
+
+[tool.ruff]
+line-length = 110
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
